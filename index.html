@@ -1,1 +1,66 @@
-merhaba
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sayfa 1 - Bildir</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .btn {
+        padding: 18px 40px;
+        background: #2196f3;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    .btn:active {
+        opacity: 0.7;
+    }
+</style>
+</head>
+
+<body>
+
+    <button class="btn" onclick="sendDeviceInfo()">BİLDİR</button>
+
+<script>
+function sendDeviceInfo() {
+    const deviceInfo = {
+        userAgent: navigator.userAgent,
+        language: navigator.language,
+        platform: navigator.platform,
+        screenWidth: window.screen.width,
+        screenHeight: window.screen.height,
+        deviceMemory: navigator.deviceMemory || "Bilinmiyor"
+    };
+
+    console.log("Gönderilen cihaz bilgisi:", deviceInfo);
+
+    // Eğer sunucuya göndereceksen:
+    fetch("https://sunucu-adresi.com/api/bildir", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(deviceInfo)
+    })
+    .then(res => res.text())
+    .then(d => console.log("Sunucu yanıtı:", d))
+    .catch(err => console.error("Hata:", err));
+}
+</script>
+
+</body>
+</html>
+
